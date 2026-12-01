@@ -1,5 +1,14 @@
 # AI_CHANGELOG
 
+## v4.0.71
+
+### 🇨🇳 中文
+
+全接口客户端版本伪装对齐官方最新 22.15.1.1，回帖页官方客户端警告弹窗移除。
+
+- 修复：**全接口客户端版本伪装升级至官方 22.15.1.1** — `Enums.ClientVersion` 四常量、`OfficialTiebaApi` 全部 13 处 `_client_version`/UA 字段、`MixedTiebaApiImpl` 头像上传表单、`RetrofitTiebaApi` WEB/HYBRID/OFFICIAL 三通道 UA 与参数、`SofireUtils` 签名头（`x6` 与 `x-app-ver`）、`UserPage` 客服中心 H5 链接统一抬至 `22.15.1.1`，改资料/传头像不再被「请使用官方客户端」拦截
+- 修复：**移除回帖页官方客户端警告弹窗** — `ReplyPage` 进入时不再弹出 `postOrReplyWarning` 提示框
+
 ## v4.0.70
 
 ### 🇨🇳 中文
@@ -10,8 +19,6 @@
 - 新增：**楼层多图一键保存** — 帖子详情页长按含图楼层时新增「保存本层全部图片 (N张)」菜单项（`PostImageExtractor` 自动提取去重原图链接），一键批量保存至相册
 - 新增：**回帖防误触二次确认** — `ReplyPage` 在已输入文本且按下返回键时拦截并弹出确认框（显示当前字数并提示草稿已自动保存），避免长回复误划退出
 - 测试：新增 `BlockManagerAdvancedTest` 与 `PostImageExtractorTest` 单元测试，并在 Android 14 真机容器实测通过
-- 修复（12-01 热修）：**全接口客户端版本伪装升级至官方 22.15.1.1** — `Enums.ClientVersion` 四常量、`OfficialTiebaApi` 全部 13 处 `_client_version`/UA 字段、`MixedTiebaApiImpl` 头像上传表单、`RetrofitTiebaApi` WEB/HYBRID/OFFICIAL 三通道 UA 与参数、`SofireUtils` 签名头（`x6` 与 `x-app-ver`）、`UserPage` 客服中心 H5 链接统一抬至 `22.15.1.1`，改资料/传头像不再被「请使用官方客户端」拦截
-- 修复（12-01 热修）：**移除回帖页官方客户端警告弹窗** — `ReplyPage` 进入时不再弹出 `postOrReplyWarning` 提示框
 
 ## v4.0.69
 
