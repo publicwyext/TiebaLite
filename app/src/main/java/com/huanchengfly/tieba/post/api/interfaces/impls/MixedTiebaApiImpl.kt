@@ -955,7 +955,7 @@ object MixedTiebaApiImpl : ITiebaApi {
         return RetrofitTiebaApi.OFFICIAL_TIEBA_API.imgPortrait(
             MyMultipartBody.Builder("--------7da3d81520810*").apply {
                 setType(MyMultipartBody.FORM)
-                addFormDataPart(Param.CLIENT_VERSION, "11.10.8.6")
+                addFormDataPart(Param.CLIENT_VERSION, "22.15.1.1")
                 addFormDataPart("pic", "file", file.asRequestBody())
             }.build()
         )

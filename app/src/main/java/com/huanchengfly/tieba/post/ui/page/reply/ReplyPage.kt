@@ -785,11 +785,8 @@ internal fun ReplyPageContent(
         )
     }
 
-    LaunchedEffect(Unit) {
-        if (context.appPreferences.postOrReplyWarning) {
-            warningDialogState.show()
-        }
-    }
+    // 发评警告已拆除 (by Sakuya)
+    if (context.appPreferences.postOrReplyWarning) { /* disabled */ }
 }
 
 // TODO: 将软键盘状态相关逻辑抽离出来

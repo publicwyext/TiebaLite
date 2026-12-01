@@ -1,10 +1,10 @@
 package com.huanchengfly.tieba.post.api
 
 enum class ClientVersion(val version: String) {
-    TIEBA_V11("11.10.8.6"),
-    TIEBA_V12("12.52.1.0"),
-    TIEBA_V12_POST("12.35.1.0"),
-    TIEBA_V22("22.10.1.0");
+    TIEBA_V11("22.15.1.1"),
+    TIEBA_V12("22.15.1.1"),
+    TIEBA_V12_POST("22.15.1.1"),
+    TIEBA_V22("22.15.1.1");
 
     override fun toString(): String {
         return version
