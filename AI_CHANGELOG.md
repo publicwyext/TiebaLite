@@ -1,5 +1,14 @@
 # AI_CHANGELOG
 
+## v4.0.72
+
+### 🇨🇳 中文
+
+吧页面悬浮按钮「发贴」正式启用，新增主题帖发表页。
+
+- 新增：**发表主题帖** — 走老客户端 `c/c/thread/add` 端点（`OfficialTiebaApi.addThreadFlow` + `AddThreadBean` 新旧两代响应字段兼容），`HabitSettingsPage` 里「吧页面悬浮按钮功能」选「发贴」后，吧页 FAB 进入新帖编辑页（标题+正文），成功后自动跳转新帖详情；同时注册 `tblite://new_thread/{forumName}` deepLink，支持外部直呼
+- 附带：`Routes.NEW_THREAD` 路由与 `ForumPage` 悬浮按钮分发接线
+
 ## v4.0.71
 
 ### 🇨🇳 中文
