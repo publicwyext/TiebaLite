@@ -1394,6 +1394,19 @@ interface ITiebaApi {
     ): Flow<AddPostResponse>
 
     /**
+     * 发表主题帖（Flow）
+     *
+     * 走老客户端 c/c/thread/add 端点
+     */
+    fun addThread(
+        forumId: String,
+        forumName: String,
+        title: String,
+        content: String,
+        tbs: String? = null
+    ): Flow<AddThreadBean>
+
+    /**
      * 用户信息（Flow）
      *
      * @param uid 用户 ID

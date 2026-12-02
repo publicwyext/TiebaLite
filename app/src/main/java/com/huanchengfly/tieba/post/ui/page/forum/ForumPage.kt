@@ -611,6 +611,12 @@ fun ForumPage(
                                         }
                                     }
 
+                                    "post" -> {
+                                        navigator.navigate(
+                                            "new_thread/$forumName?forumId=${forumInfo?.get { id } ?: ""}"
+                                        )
+                                    }
+
                                     else -> {
                                         context.toastShort(R.string.toast_feature_unavailable)
                                     }

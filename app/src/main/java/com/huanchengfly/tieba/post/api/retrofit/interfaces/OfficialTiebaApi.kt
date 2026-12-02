@@ -408,6 +408,33 @@ interface OfficialTiebaApi {
         @retrofit2.http.Header("client_user_token") client_user_token: String? = AccountUtil.getUid(),
     ): Flow<AddPostBean>
 
+    @Headers(
+        "${Header.FORCE_LOGIN}: ${Header.FORCE_LOGIN_TRUE}",
+        "${Header.COOKIE}: ka=open",
+        "${Header.DROP_HEADERS}: ${Header.CHARSET},${Header.CLIENT_TYPE}",
+        "${Header.NO_COMMON_PARAMS}: ${Param.OAID}",
+    )
+    @POST("/c/c/thread/add")
+    @FormUrlEncoded
+    fun addThreadFlow(
+        @Field("kw") forumName: String,
+        @Field("fid") forumId: String,
+        @Field("title") title: String,
+        @Field("content") content: String,
+        @Field("tbs") tbs: String,
+        @Field("vcode") vcode: String = "",
+        @Field("new_vcode") newVcode: String = "1",
+        @Field("tag") tag: String = "11",
+        @Field("st_type") stType: String = "main",
+        @Field("is_share") isShare: String = "1",
+        @Field("takephoto_num") takephotoNum: String = "0",
+        @Field("is_ad") isAd: String = "0",
+        @Field("_client_version") client_version: String = "22.15.1.1",
+        @retrofit2.http.Header(Header.USER_AGENT) user_agent: String = "bdtb for Android $client_version",
+        @Field("stoken") sToken: String? = AccountUtil.getSToken(),
+        @retrofit2.http.Header("client_user_token") client_user_token: String? = AccountUtil.getUid(),
+    ): Flow<AddThreadBean>
+
     @POST("/c/c/post/rmstore")
     @FormUrlEncoded
     @Headers(

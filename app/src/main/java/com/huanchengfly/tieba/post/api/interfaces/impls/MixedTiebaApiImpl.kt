@@ -17,6 +17,7 @@ import com.huanchengfly.tieba.post.api.getScreenHeight
 import com.huanchengfly.tieba.post.api.getScreenWidth
 import com.huanchengfly.tieba.post.api.interfaces.ITiebaApi
 import com.huanchengfly.tieba.post.api.models.AgreeBean
+import com.huanchengfly.tieba.post.api.models.AddThreadBean
 import com.huanchengfly.tieba.post.api.models.CheckReportBean
 import com.huanchengfly.tieba.post.api.models.CollectDataBean
 import com.huanchengfly.tieba.post.api.models.CommonResponse
@@ -1186,6 +1187,22 @@ object MixedTiebaApiImpl : ITiebaApi {
                     clientVersion = ClientVersion.TIEBA_V12_POST
                 )
             )
+    }
+
+    override fun addThread(
+        forumId: String,
+        forumName: String,
+        title: String,
+        content: String,
+        tbs: String?
+    ): Flow<AddThreadBean> {
+        return RetrofitTiebaApi.OFFICIAL_TIEBA_API.addThreadFlow(
+            content = content,
+            forumId = forumId,
+            forumName = forumName,
+            title = title,
+            tbs = tbs ?: AccountUtil.getLoginInfo()?.tbs.orEmpty()
+        )
     }
 
     override fun userProfileFlow(uid: Long): Flow<ProfileResponse> {

@@ -101,6 +101,7 @@ import com.huanchengfly.tieba.post.ui.page.main.MainPage
 import com.huanchengfly.tieba.post.ui.page.main.explore.hot.HotPage
 import com.huanchengfly.tieba.post.ui.page.main.notifications.NotificationsPage
 import com.huanchengfly.tieba.post.ui.page.MonetTestPage
+import com.huanchengfly.tieba.post.ui.page.newthread.NewThreadPage
 import com.huanchengfly.tieba.post.ui.page.reply.ReplyPage
 import com.huanchengfly.tieba.post.ui.page.search.SearchPage
 import com.huanchengfly.tieba.post.ui.page.settings.SettingsPage
@@ -636,6 +637,23 @@ class MainActivityV2 : BaseComposeActivity() {
                             ) { backStackEntry ->
                                 val forumName = backStackEntry.arguments?.getString(Routes.Args.FORUM_NAME) ?: ""
                                 ForumPage(forumName = forumName, navigator = navController)
+                            }
+
+                            composable(
+                                route = Routes.NEW_THREAD,
+                                arguments = listOf(
+                                    navArgument(Routes.Args.FORUM_NAME) { type = NavType.StringType },
+                                    navArgument(Routes.Args.FORUM_ID) { type = NavType.StringType; defaultValue = "" },
+                                ),
+                                deepLinks = listOf(navDeepLink { uriPattern = "tblite://new_thread/{forumName}" })
+                            ) { backStackEntry ->
+                                val forumName = backStackEntry.arguments?.getString(Routes.Args.FORUM_NAME) ?: ""
+                                val forumId = backStackEntry.arguments?.getString(Routes.Args.FORUM_ID) ?: ""
+                                NewThreadPage(
+                                    forumName = forumName,
+                                    forumId = forumId,
+                                    navigator = navController,
+                                )
                             }
 
                             composable(
